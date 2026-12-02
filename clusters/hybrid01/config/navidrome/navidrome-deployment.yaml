@@ -16,39 +16,49 @@ spec:
       labels:
         app: navidrome
     spec:
+      affinity:
+        podAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                namespaces: ["rook-ceph"]
+                labelSelector:
+                  matchLabels:
+                    app: rook-ceph-osd
       hostUsers: false
       containers:
         - name: navidrome
           image: deluan/navidrome:0.64.2
           env:
-          - name: TZ
-            value: Europe/Berlin
-          - name: ND_SCANNER_GROUPALBUMRELEASES
-            value: "true"
-          # - name: ND_LOGLEVEL
-          #   value: "debug"
-          - name: ND_REVERSEPROXYWHITELIST
-            value: "0.0.0.0/0"
-          - name: ND_BASEURL
-            value: "https://music.jkulzer.dev"
-          - name: ND_REVERSEPROXYUSERHEADER
-            value: remote-email
-          - name: ND_LASTFM_APIKEY
-            valueFrom:
-              secretKeyRef:
-                name: lastfm-credentials
-                key: ND_LASTFM_APIKEY
-          - name: ND_LASTFM_SECRET
-            valueFrom:
-              secretKeyRef:
-                name: lastfm-credentials
-                key: ND_LASTFM_SECRET
-          # - name: ND_MUSICFOLDER
-          #   value: /music
-          - name: ND_DATAFOLDER
-            value: /data
-          - name: ND_CACHEFOLDER
-            value: /cache
+            - name: TZ
+              value: Europe/Berlin
+            - name: ND_SCANNER_GROUPALBUMRELEASES
+              value: "true"
+            # - name: ND_LOGLEVEL
+            #   value: "debug"
+            - name: ND_REVERSEPROXYWHITELIST
+              value: "0.0.0.0/0"
+            - name: ND_BASEURL
+              value: "https://music.jkulzer.dev"
+            - name: ND_REVERSEPROXYUSERHEADER
+              value: remote-email
+            - name: ND_LASTFM_APIKEY
+              valueFrom:
+                secretKeyRef:
+                  name: lastfm-credentials
+                  key: ND_LASTFM_APIKEY
+            - name: ND_LASTFM_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: lastfm-credentials
+                  key: ND_LASTFM_SECRET
+            # - name: ND_MUSICFOLDER
+            #   value: /music
+            - name: ND_DATAFOLDER
+              value: /data
+            - name: ND_CACHEFOLDER
+              value: /cache
           ports:
             - name: http
               containerPort: 4533
@@ -68,12 +78,12 @@ spec:
             - name: cache
               mountPath: /cache
       volumes:
-      - name: music-library
-        persistentVolumeClaim:
-          claimName: music-library
-      - name: data
-        persistentVolumeClaim:
-          claimName: navidrome-data
-      - name: cache
-        emptyDir:
-          medium: Memory
+        - name: music-library
+          persistentVolumeClaim:
+            claimName: music-library
+        - name: data
+          persistentVolumeClaim:
+            claimName: navidrome-data
+        - name: cache
+          emptyDir:
+            medium: Memory
