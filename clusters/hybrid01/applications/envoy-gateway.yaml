@@ -9,6 +9,19 @@ spec:
     chart: gateway-helm
     repoURL: docker.io/envoyproxy
     targetRevision: v1.9.3
+    helm:
+      valuesObject:
+        config:
+          envoyGateway:
+            gateway:
+              controllerName: gateway.envoyproxy.io/gatewayclass-controller
+            provider:
+              type: Kubernetes
+            logging:
+              level:
+                default: info
+            extensionApis:
+              enableEnvoyPatchPolicy: true
   destination:
     namespace: envoy-gateway-system
     server: https://kubernetes.default.svc
