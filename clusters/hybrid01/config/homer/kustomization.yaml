@@ -5,5 +5,4 @@ resources:
   - homer-ns.yaml
   - homer-deployment.yaml
   - homer-cm.yaml
-  - homer-authpolicy.yaml
   - homer-httproute.yaml
