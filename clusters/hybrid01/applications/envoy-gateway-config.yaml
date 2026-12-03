@@ -7,9 +7,27 @@ metadata:
     argocd.argoproj.io/sync-wave: "-4"
 spec:
   syncPolicy:
+    syncOptions:
+      - RespectIgnoreDifferences=true
+      - ServerSideApply=true
     automated:
       selfHeal: true
       prune: true
+  ignoreDifferences:
+    - group: ""
+      kind: Secret
+      name: jkulzer-dev-tls
+      namespace: envoy-gateway-system
+      jsonPointers:
+        - /data/tls.crt
+        - /data/tls.key
+    - group: ""
+      kind: Secret
+      name: justmeowing-net-tls
+      namespace: enovy-gateway-system
+      jsonPointers:
+        - /data/tls.crt
+        - /data/tls.key
   destination:
     namespace: envoy-gateway-system
     server: https://kubernetes.default.svc
