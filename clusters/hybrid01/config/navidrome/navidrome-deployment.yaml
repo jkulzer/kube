@@ -29,7 +29,7 @@ spec:
       hostUsers: false
       containers:
         - name: navidrome
-          image: deluan/navidrome:0.64.2
+          image: deluan/navidrome:0.65.0
           env:
             - name: TZ
               value: Europe/Berlin
