@@ -12,5 +12,4 @@ helmCharts:
 
 resources:
   - goldilocks-ns.yaml
-  - goldilocks-authpolicy.yaml
   - goldilocks-httproute.yaml
