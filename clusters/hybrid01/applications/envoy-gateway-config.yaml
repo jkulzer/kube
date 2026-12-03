@@ -24,7 +24,7 @@ spec:
     - group: ""
       kind: Secret
       name: justmeowing-net-tls
-      namespace: enovy-gateway-system
+      namespace: envoy-gateway-system
       jsonPointers:
         - /data/tls.crt
         - /data/tls.key
