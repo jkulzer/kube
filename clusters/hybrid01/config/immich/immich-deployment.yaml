@@ -10,7 +10,7 @@ spec:
   revisionHistoryLimit: 3
   replicas: 1
   automountServiceAccountToken: false
-  securityContext: 
+  securityContext:
     runAsNonRoot: true
     runAsUser: 1000
     runAsGroup: 1000
@@ -24,16 +24,12 @@ spec:
     metadata:
       labels:
         app: machine-learning
-      annotations:
-        vault.security.banzaicloud.io/vault-addr: "http://openbao.openbao.svc.cluster.local:8200"
-        vault.security.banzaicloud.io/vault-skip-verify: "false" 
-        vault.security.banzaicloud.io/vault-role: "immich"
     spec:
       hostUsers: false
       containers:
         - name: immich-machine-learning
           image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
-          securityContext: 
+          securityContext:
             runAsNonRoot: true
             runAsUser: 1000
             runAsGroup: 1000
@@ -63,7 +59,10 @@ spec:
             - name: REDIS_HOSTNAME
               value: dragonfly-immich
             - name: REDIS_PASSWORD
-              value: vault:kvv2/data/immich#dragonfly-password
+              valueFrom:
+                secretKeyRef:
+                  name: immich-dragonfly-secret
+                  key: password
             - name: TRANSFORMERS_CACHE
               value: /cache
             - name: MACHINE_LEARNING_MODEL_REVISION
@@ -101,11 +100,9 @@ spec:
             timeoutSeconds: 1
       volumes:
         - name: cache
-          emptyDir:
-            {}
+          emptyDir: {}
         - name: tmp
-          emptyDir:
-            {}
+          emptyDir: {}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -129,7 +126,7 @@ spec:
         app: server
       annotations:
         vault.security.banzaicloud.io/vault-addr: "http://openbao.openbao.svc.cluster.local:8200"
-        vault.security.banzaicloud.io/vault-skip-verify: "false" 
+        vault.security.banzaicloud.io/vault-skip-verify: "false"
         vault.security.banzaicloud.io/vault-role: "immich"
     spec:
       hostUsers: false
@@ -137,7 +134,7 @@ spec:
         - name: immich-server
           image: ghcr.io/immich-app/immich-server:v3.4.2
           imagePullPolicy: IfNotPresent
-          securityContext: 
+          securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
           env:
@@ -165,7 +162,10 @@ spec:
             - name: REDIS_HOSTNAME
               value: dragonfly-immich
             - name: REDIS_PASSWORD
-              value: vault:kvv2/data/immich#dragonfly-password
+              valueFrom:
+                secretKeyRef:
+                  name: immich-dragonfly-secret
+                  key: password
             - name: IMMICH_CONFIG_FILE
               value: /config/immich.json
             - name: IMMICH_HELMET_FILE
