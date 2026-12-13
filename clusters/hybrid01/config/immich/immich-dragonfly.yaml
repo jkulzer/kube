@@ -21,14 +21,21 @@ spec:
     limits:
       memory: 1500M
 ---
-apiVersion: v1
-kind: Secret
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
 metadata:
   name: immich-dragonfly-secret
   namespace: immich
-  annotations:
-    vault.security.banzaicloud.io/vault-addr: "http://openbao.openbao.svc.cluster.local:8200" # optional, the address of the Vault service, default values is https://vault:8200
-    vault.security.banzaicloud.io/vault-role: "default" # optional, the default value is the name of the ServiceAccount the Pod runs in, in case of Secrets and ConfigMaps it is "default"
-
-data:
-  password: dmF1bHQ6a3Z2Mi9kYXRhL2ltbWljaCNkcmFnb25mbHktcGFzc3dvcmQ=
+spec:
+  refreshInterval: 1h0m0s
+  secretStoreRef:
+    name: immich
+    kind: SecretStore
+  target:
+    name: immich-dragonfly-secret
+    creationPolicy: Owner
+  data:
+    - secretKey: password
+      remoteRef:
+        key: immich
+        property: dragonfly-password
