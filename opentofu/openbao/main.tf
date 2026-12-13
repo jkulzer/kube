@@ -151,6 +151,18 @@ path "kvv2/grafana" {
 path "kvv2/data/grafana" {
   capabilities = ["read", "list"]
 }
+path "kvv2/wg-portal" {
+  capabilities = ["read", "list"]
+}
+path "kvv2/data/wg-portal" {
+  capabilities = ["read", "list"]
+}
+path "kvv2/immich" {
+  capabilities = ["read", "list"]
+}
+path "kvv2/data/immich" {
+  capabilities = ["read", "list"]
+}
 EOT
 }
 
@@ -170,6 +182,27 @@ path "kvv2/navidrome" {
   capabilities = ["read"]
 }
 path "kvv2/data/navidrome" {
+  capabilities = ["read"]
+}
+EOT
+}
+
+resource "vault_kubernetes_auth_backend_role" "wg-portal" {
+  backend                          = vault_auth_backend.kubernetes.path
+  role_name                        = "wg-portal"
+  bound_service_account_names      = ["default"]
+  bound_service_account_namespaces = ["wg-portal"]
+  token_ttl                        = 3600
+  token_policies                   = ["wg-portal"]
+}
+
+resource "vault_policy" "wg-portal" {
+  name = "wg-portal"
+  policy = <<EOT
+path "kvv2/wg-portal" {
+  capabilities = ["read"]
+}
+path "kvv2/data/wg-portal" {
   capabilities = ["read"]
 }
 EOT
