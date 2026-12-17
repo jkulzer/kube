@@ -43,6 +43,7 @@ spec:
   restic:
     moverSecurityContext:
       fsGroup: 991
+    unlock: "unlock uwu"
     # Prune the repository (repack to free space) every 2 weeks
     pruneIntervalDays: 7
     # Name of the Secret with the connection information
@@ -55,4 +56,4 @@ spec:
       monthly: 0
       yearly: 0
     copyMethod: Snapshot
-    cacheCapacity: 4Gi
+    cacheCapacity: 6Gi
