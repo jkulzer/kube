@@ -163,6 +163,12 @@ path "kvv2/immich" {
 path "kvv2/data/immich" {
   capabilities = ["read", "list"]
 }
+path "kvv2/argocd" {
+  capabilities = ["read", "list"]
+}
+path "kvv2/data/argocd" {
+  capabilities = ["read", "list"]
+}
 EOT
 }
 
