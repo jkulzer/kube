@@ -56,4 +56,4 @@ spec:
       monthly: 0
       yearly: 0
     copyMethod: Snapshot
-    cacheCapacity: 6Gi
+    cacheCapacity: 10Gi

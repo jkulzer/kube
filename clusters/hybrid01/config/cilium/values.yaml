@@ -54,3 +54,5 @@ hubble:
 enableLBIPAM: false
 defaultLBServiceIPAM: none
 MTU: 1400
+hostFirewall:
+  enabled: true
