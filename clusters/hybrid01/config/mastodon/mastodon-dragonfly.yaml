@@ -32,7 +32,7 @@ spec:
         - ReadWriteOnce
       resources:
         requests:
-          storage: 2Gi
+          storage: 4Gi
 ---
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
