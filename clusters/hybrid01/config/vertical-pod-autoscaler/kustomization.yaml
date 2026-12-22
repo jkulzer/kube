@@ -8,7 +8,7 @@ helmCharts:
     releaseName: vpa
     namespace: goldilocks
     repo: https://charts.fairwinds.com/stable
-    version: 5.2.2
+    version: 5.2.3
     valuesFile: values.yaml
 
 resources:
